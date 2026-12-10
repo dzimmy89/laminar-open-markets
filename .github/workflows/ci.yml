@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FOUNDRY_PROFILE: ci
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      # Only the nested submodules the build imports.
+      - name: Init nested submodules
+        run: |
+          git submodule update --init --recursive lib/ethereum-vault-connector lib/euler-vault-kit
+          git -C lib/euler-price-oracle submodule update --init lib/solady lib/pyth-sdk-solidity lib/v3-core lib/v3-periphery
+
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.1
+          cache: false
+
+      - name: Build
+        run: forge build
+
+      - name: Tests
+        run: forge test -vvv
+
+      - name: Format check
+        run: forge fmt --check src script test
+
+  liquidation-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Init nested submodules
+        run: |
+          git submodule update --init --recursive lib/ethereum-vault-connector lib/euler-vault-kit
+          git -C lib/euler-price-oracle submodule update --init lib/solady lib/pyth-sdk-solidity lib/v3-core lib/v3-periphery
+
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.1
+          cache: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.20.0"
+
+      - name: Bot tests
+        working-directory: bots/open-markets-liquidator
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm test

@@ -1,0 +1,15 @@
+forge-std/=lib/forge-std/src/
+@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/
+openzeppelin-contracts/=lib/openzeppelin-contracts/contracts/
+ethereum-vault-connector/=lib/ethereum-vault-connector/src/
+evc/=lib/ethereum-vault-connector/src/
+evk/=lib/euler-vault-kit/src/
+evk-test/=lib/euler-vault-kit/test/
+euler-price-oracle/=lib/euler-price-oracle/src/
+euler-price-oracle-test/=lib/euler-price-oracle/test/
+evk-periphery/=lib/evk-periphery/src/
+@solady/=lib/euler-price-oracle/lib/solady/src/
+permit2/=lib/euler-vault-kit/lib/permit2/
+@pyth/=lib/euler-price-oracle/lib/pyth-sdk-solidity/
+@uniswap/v3-core/=lib/euler-price-oracle/lib/v3-core/
+@uniswap/v3-periphery/=lib/euler-price-oracle/lib/v3-periphery/
